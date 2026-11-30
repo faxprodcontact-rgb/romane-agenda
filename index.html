@@ -35,7 +35,12 @@ header.top{background:transparent}
 nav.tabs{display:flex;gap:4px}
 .tabs button{border:0;background:none;padding:10px 14px;border-radius:14px;cursor:pointer;color:var(--mute);font-weight:700;min-height:44px}
 .tabs button[aria-current=true]{background:var(--card);color:var(--acct);box-shadow:var(--sh)}
-.tabs svg{display:none}.tabs .sh{display:none}
+.tabs svg{display:none}.tabs .sh{display:none}.tabs .more{display:none}
+.mpop{position:fixed;inset:0;z-index:30;background:rgb(21 16 24/.28)}.mpop[hidden]{display:none}
+.mgrid{position:absolute;right:16px;bottom:calc(max(18px,calc(env(safe-area-inset-bottom) + 8px)) + 84px);width:min(300px,calc(100vw - 32px));display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:0 12px 36px rgb(43 34 48/.3);animation:pop .16s ease-out}
+.mgrid button{aspect-ratio:1;border:0;border-radius:18px;background:var(--bg2);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:700 15px Jost,system-ui,sans-serif;cursor:pointer}
+.mgrid button svg{width:34px;height:34px;color:var(--acct)}
+.mgrid button[aria-current=true]{background:var(--tint);outline:2px solid var(--acc)}
 .sync{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}
 .sync::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mute)}
 .sync.on::before{background:var(--ok)}.sync.loc::before{background:var(--warn)}
@@ -326,6 +331,8 @@ dialog.sheet{width:min(420px,94vw)}
  .toast{bottom:110px}
  .tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;padding:6px 1px;border-radius:12px}
  .tabs .lg{display:none}.tabs .sh{display:inline}
+ .tabs .xt{display:none!important}.tabs .more{display:flex}
+ .tabs button{font-size:11.5px}
  .tabs svg{display:block;width:22px;height:22px}
  main{padding-bottom:130px}
  .calsc{max-height:calc(100dvh - 290px)}
@@ -347,11 +354,12 @@ dialog.sheet{width:min(420px,94vw)}
   <button data-tab="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda</button>
   <button data-tab="prestations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg><span class="lg">Prestations</span><span class="sh">Presta</span></button>
   <button data-tab="clientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg>Clientes</button>
-  <button data-tab="revenus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Revenus</button>
-  <button data-tab="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Stats</button>
   <button data-tab="fournitures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="lg">Fournitures</span><span class="sh">Stock</span></button>
-  <button data-tab="urssaf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M14 3v5h5"/></svg><span class="lg">URSSAF</span><span class="sh">Urssaf</span></button>
-  <button data-tab="reglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Réglages</button>
+  <button type="button" class="more" id="moreB" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg>Autre</button>
+  <button data-tab="revenus" class="xt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Revenus</button>
+  <button data-tab="stats" class="xt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Stats</button>
+  <button data-tab="urssaf" class="xt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M14 3v5h5"/></svg><span class="lg">URSSAF</span><span class="sh">Urssaf</span></button>
+  <button data-tab="reglages" class="xt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Réglages</button>
  </nav>
 </div></header>
 <main><div class="wrap" id="main"></div></main>
@@ -381,6 +389,7 @@ const SORTS={ca:'Plus gros CA',visits:'Plus de visites',last:'Visite récente',n
 let S={services:{},clients:{},appts:{},settings:clone(DEF),decl:{months:{}},sup:{},buy:{}};
 let db=null,mode='loading',readOnly=false,loadTimer=null,pending=false,calScroll=null;
 const V={sy:today().slice(0,4),sm:today().slice(0,7),tab:'agenda',date:today(),mode:'day',revP:'month',revDate:today(),q:'',sort:'ca'};
+const XT=['revenus','stats','urssaf','reglages'],XTL={revenus:'Revenus',stats:'Stats',urssaf:'URSSAF',reglages:'Réglages'};
 
 function clone(o){return JSON.parse(JSON.stringify(o))}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -461,7 +470,7 @@ function clientStats(){const m={};for(const a of list('appts')){const id=a.clien
 function fitCal(s){const r=s.getBoundingClientRect(),y=r.top+scrollY,nav=innerWidth<=700?84:16;s.style.height=Math.max(V.mode==='day'?380:340,innerHeight-y-nav-28)+'px'}
 addEventListener('resize',()=>{const s=document.querySelector('.calsc.fit');if(s)fitCal(s)});
 function render(){
- document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===V.tab));
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.id==='moreB'?XT.includes(V.tab):b.dataset.tab===V.tab));
  const m=document.getElementById('main');const sc=m.querySelector('.calsc');if(sc)calScroll=sc.scrollTop;
  if(mode==='loading'){m.innerHTML='<div class="empty">Chargement de l\'agenda…</div>';return}
  m.innerHTML=({agenda:rAgenda,prestations:rSvc,clientes:rCli,revenus:rRev,fournitures:rSup,stats:rStats,urssaf:rUrs,reglages:rSet}[V.tab]||rAgenda)();
@@ -973,7 +982,12 @@ main.addEventListener('submit',e=>{if(e.target.id!=='setF')return;e.preventDefau
 main.addEventListener('click',e=>{const b=e.target.closest('[data-bg]');if(!b)return;const f=document.getElementById('setF');f.elements.bg.value=b.dataset.bg;f.querySelectorAll('[data-bg]').forEach(x=>x.setAttribute('aria-pressed',x===b));setBg(b.dataset.bg)});
 main.addEventListener('input',e=>{if(e.target.name==='bg')setBg(e.target.value);if(e.target.name==='accent')document.documentElement.style.setProperty('--acc',e.target.value)});
 main.addEventListener('click',e=>{const b=e.target.closest('[data-acc]');if(!b)return;const f=document.getElementById('setF');f.elements.accent.value=b.dataset.acc;f.querySelectorAll('[data-acc]').forEach(x=>x.setAttribute('aria-pressed',x===b));document.documentElement.style.setProperty('--acc',b.dataset.acc)});
-document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){if(b.dataset.tab==='prestations')V.svcU=null;go(b.dataset.tab)}});
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){if(typeof moreShow==='function')moreShow(false);if(b.dataset.tab==='prestations')V.svcU=null;go(b.dataset.tab)}});
+const mpop=document.createElement('div');mpop.className='mpop';mpop.hidden=true;mpop.innerHTML='<div class="mgrid" role="menu">'+XT.map(t=>'<button type="button" role="menuitem" data-tab="'+t+'">'+document.querySelector('#tabs [data-tab="'+t+'"] svg').outerHTML+XTL[t]+'</button>').join('')+'</div>';document.body.appendChild(mpop);
+function moreShow(v){mpop.hidden=!v;document.getElementById('moreB').setAttribute('aria-expanded',v);if(v)mpop.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===V.tab))}
+document.getElementById('moreB').addEventListener('click',()=>moreShow(mpop.hidden));
+mpop.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');moreShow(false);if(b)go(b.dataset.tab)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!mpop.hidden)moreShow(false)});
 const TABS=['agenda','prestations','clientes','revenus','fournitures','stats','urssaf','reglages'];
 function go(t){V.tab=t;calScroll=null;if(location.hash!=='#'+t)location.hash=t;render();scrollTo(0,0)}
 addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(TABS.includes(t)&&t!==V.tab){V.tab=t;render()}});
