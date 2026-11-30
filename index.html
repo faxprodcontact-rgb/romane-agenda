@@ -107,6 +107,30 @@ main{padding:22px 0 60px}
 .dot{width:14px;height:14px;border-radius:50%;flex:none;background:var(--c)}
 .svc .nm{font-weight:700;flex:1}.svc .sd{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-weight:500;color:var(--mute);font-size:13px}
 .svc .meta{color:var(--mute);font-size:14px;white-space:nowrap;text-align:right}
+.unis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:640px}
+.uni{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;text-align:center;color:var(--ink);font:inherit;padding:14px;transition:transform .12s}
+.uni:active{transform:scale(.97)}
+.uni .pic{width:clamp(70px,24vw,96px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--acct)}
+.uni .pic svg{width:62%;height:62%}
+.uni b{font-size:15px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.uni small{color:var(--mute);font-size:13px;line-height:1.3}
+.uhd{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.uhd .pic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--acct);flex:none}.uhd .pic svg{width:64%;height:64%}
+.uhd h2{flex:1}
+.plist{display:grid;gap:10px;max-width:760px}
+.pr{display:flex;align-items:stretch;gap:14px;cursor:pointer;text-align:left;width:100%;font:inherit;color:var(--ink);border:0;padding:16px 16px 16px 14px}
+.pr::before{content:"";width:5px;border-radius:3px;background:var(--c);flex:none}
+.pr .nm{flex:1;display:flex;flex-direction:column;gap:3px;justify-content:center}
+.pr .nm b{font-size:17px;font-weight:700;line-height:1.25}
+.pr .nm small{color:var(--mute);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pr .pz{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:6px;flex:none}
+.pr .px{font-size:21px;font-weight:800;color:var(--acct);line-height:1}
+.pr .du{display:inline-flex;align-items:center;gap:5px;background:var(--bg2);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap}
+.pr .du svg{width:14px;height:14px}
+.uch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+.uch button{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:8px 10px;cursor:pointer;font-weight:600;color:var(--ink)}
+.uch button svg{width:26px;height:26px;color:var(--acct);flex:none}
+.uch button[aria-pressed=true]{background:var(--tint);border-color:var(--acc)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
 .kpi{background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:var(--sh)}
 .kpi small{color:var(--mute);font-size:13px;display:block}
@@ -280,11 +304,12 @@ dialog.sheet{width:min(420px,94vw)}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-size:13px}.stack td.n{text-align:start}}
 @media(max-width:900px){.cols2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){
- nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);justify-content:space-around;padding:4px 2px calc(4px + env(safe-area-inset-bottom))}
+ nav.tabs{position:fixed;left:12px;right:12px;bottom:max(18px,calc(env(safe-area-inset-bottom) + 8px));z-index:20;background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:0 8px 28px rgb(43 34 48/.22);justify-content:space-around;padding:4px}
+ .toast{bottom:110px}
  .tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;padding:6px 1px;border-radius:12px}
  .tabs .lg{display:none}.tabs .sh{display:inline}
  .tabs svg{display:block;width:22px;height:22px}
- main{padding-bottom:100px}
+ main{padding-bottom:130px}
  .calsc{max-height:calc(100dvh - 290px)}
  .f3{grid-template-columns:repeat(2,minmax(0,1fr))}
  .hide-sm{display:none}.show-sm{display:inline}
@@ -292,6 +317,7 @@ dialog.sheet{width:min(420px,94vw)}
  .sumline{gap:4px 14px;font-size:13px}
  table{font-size:14px}
  .bar h2{flex-basis:100%}
+ .uhd .btn.pri{flex:1 1 100%;justify-content:center}
 }
 </style>
 </head>
@@ -466,14 +492,35 @@ function rAgenda(){
  h+=`<p class="muted small">${V.mode==='day'?'Touche un « Libre » pour caser une cliente. ':''}Touche n'importe quel créneau pour ajouter un rendez-vous, même hors horaires (zones hachurées).</p>`;
  return h}
 
+const UNIS=[
+ ['ongles','Ongles','Mains & pieds','<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="25" y="6" width="14" height="17" rx="3"/><path d="M28.5 10v9M32 10v9M35.5 10v9"/><path d="M22 23h20v4H22z"/><path d="M21 27h22a3 3 0 0 1 3 3v22a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6V30a3 3 0 0 1 3-3z"/><path d="M23 40c3-2 6 2 9 0s6-2 9 0" opacity=".6"/><path d="M52 14l1.5 3.5L57 19l-3.5 1.5L52 24l-1.5-3.5L47 19l3.5-1.5z" stroke-width="1.6"/></svg>'],
+ ['regard','Regard','Cils & sourcils','<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c8-7 18-9 28-6" stroke-width="3"/><path d="M8 38c7 8 15 11 24 11s17-3 24-11"/><path d="M8 38c7-8 15-11 24-11s17 3 24 11" opacity=".5"/><circle cx="32" cy="38" r="6" opacity=".5"/><path d="M14 43l-4 5M20 46l-2.5 6M27 48l-1 6.5M34 48.5l.5 6.5M41 47l2 6M48 44l3.5 5M53 41l4.5 4"/></svg>'],
+ ['epil','Épilation','Cire & douceur','<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 30h30v18a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8z"/><path d="M11 30h36"/><path d="M14 36h30" opacity=".5"/><path d="M20 30c0 4 3 4 3 8M29 30c0 3 2.5 3 2.5 6" opacity=".7"/><path d="M38 34L54 8a3 3 0 0 1 5 3L43 37"/><path d="M57 18c1.5 2.5 1.5 4.5 0 5.5s-3-1-1.5-3.5" opacity=".7"/></svg>'],
+ ['soins','Soins','Visage & corps','<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 14c6 6 7 17 0 30-7-13-6-24 0-30z"/><path d="M30 44c-9-2-15-9-16-20 8 1 13 5 16 11"/><path d="M34 44c9-2 15-9 16-20-8 1-13 5-16 11"/><path d="M28 44C18 46 10 42 6 34c7-2 13-1 18 3"/><path d="M36 44c10 2 18-2 22-10-7-2-13-1-18 3"/><path d="M14 52h36" opacity=".6"/><path d="M22 57h20" opacity=".4"/></svg>']];
+const UNI=Object.fromEntries(UNIS.map(u=>[u[0],u]));
+function uniOf(s){if(s.uni&&UNI[s.uni])return s.uni;const t=norm((s.cat||'')+' '+(s.name||''));
+ if(/cil|sourcil|regard|lash|brow|rehauss|teinture/.test(t))return'regard';
+ if(/ongl|manucure|pedicure|vernis|semi|capsule|gel|nail|french|resine|pied|main/.test(t))return'ongles';
+ if(/epil|cire|maillot|aisselle|jambe|levre|duvet|menton|bras/.test(t))return'epil';
+ return'soins'}
+const CLK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+function durTxt(m){m=+m||0;if(m<60)return m+' min';const h=Math.floor(m/60),r=m%60;return h+' h'+(r?' '+String(r).padStart(2,'0'):'')}
 function rSvc(){
- const l=svcs();
- let h=`<div class="bar"><h2>Mes prestations</h2><button class="btn pri" data-act="svcNew">+ Prestation</button></div>`;
- if(!l.length)return h+`<div class="card empty"><p>Aucune prestation pour l'instant.</p><p class="small">Crée-les une par une, ou pars d'une liste type à ajuster (prix indicatifs).</p><button class="btn" data-act="svcSugg">Ajouter une liste type</button></div>`;
- const cats={};l.forEach(s=>{(cats[s.cat||'Prestations']||(cats[s.cat||'Prestations']=[])).push(s)});
- for(const[c,arr]of Object.entries(cats)){h+=`<h3 style="margin:18px 0 10px">${esc(c)}</h3><div class="grid">`+arr.map(s=>`<button class="card svc" data-act="svcEdit" data-v="${esc(s.id)}" style="--c:${esc(s.color)}"><span class="dot"></span><span class="nm">${esc(s.name)}${s.desc?`<small class="sd">${esc(s.desc)}</small>`:''}</span><span class="meta">${s.dur} min<br><b style="color:var(--ink)">${eur(s.price)}</b></span></button>`).join('')+'</div>'}
+ const all=svcs();
+ if(V.svcU&&UNI[V.svcU])return rUni(V.svcU,all.filter(s=>uniOf(s)===V.svcU));
+ let h=`<div class="bar"><h2>Mes prestations</h2><button class="btn pri" data-act="svcNew">+ Prestation</button></div><div class="unis">`;
+ for(const[k,l,sub,ic]of UNIS){const a=all.filter(s=>uniOf(s)===k),mn=a.length?Math.min(...a.map(s=>+s.price||0)):0;
+  h+=`<button class="card uni" data-act="svcU" data-v="${k}"><span class="pic">${ic}</span><b>${l}</b><small>${a.length?`${a.length} prestation${a.length>1?'s':''} · dès ${eur(mn)}`:esc(sub)}</small></button>`}
+ h+='</div>';
+ if(!all.length)h+=`<div class="card empty" style="margin-top:16px;max-width:640px"><p>Aucune prestation pour l'instant.</p><p class="small">Crée-les une par une, ou pars d'une liste type à ajuster (prix indicatifs).</p><button class="btn" data-act="svcSugg">Ajouter une liste type</button></div>`;
  return h}
-
+function rUni(k,arr){const[,l,sub,ic]=UNI[k];
+ let h=`<button class="btn ghost" data-act="svcBack" style="margin-bottom:12px">‹ Toutes les prestations</button><div class="uhd"><span class="pic">${ic}</span><h2>${l}<small class="muted" style="display:block;font-size:14px;font-weight:500;margin-top:4px">${esc(sub)}&nbsp;· ${arr.length}&nbsp;prestation${arr.length>1?'s':''}</small></h2><button class="btn pri" data-act="svcNew" data-v="${k}">+ Prestation</button></div>`;
+ if(!arr.length)return h+`<div class="card empty" style="max-width:760px"><p>Pas encore de prestation ici.</p><button class="btn pri" data-act="svcNew" data-v="${k}">Créer la première</button></div>`;
+ const cats={};arr.forEach(s=>{(cats[s.cat||'']||(cats[s.cat||'']=[])).push(s)});const many=Object.keys(cats).length>1;
+ for(const[c,list2]of Object.entries(cats).sort((x,y)=>(x[0]==='')-(y[0]===''))){if(many)h+=`<h3 style="margin:18px 0 10px">${esc(c||'Autres')}</h3>`;
+  h+='<div class="plist">'+list2.map(s=>`<button class="card pr" data-act="svcEdit" data-v="${esc(s.id)}" style="--c:${esc(s.color)}"><span class="nm"><b>${esc(s.name)}</b>${s.desc?`<small>${esc(s.desc)}</small>`:''}</span><span class="pz"><span class="px">${eur(s.price)}</span><span class="du">${CLK}${durTxt(s.dur)}</span></span></button>`).join('')+'</div>'}
+ return h}
 function rCli(){
  const st=clientStats(),all=list('clients');const mk=today().slice(0,7);
  const fid=all.filter(c=>(st[c.id]?.visits||0)>=3).length,nw=all.filter(c=>(c.created||'').startsWith(mk)).length;
@@ -734,19 +781,21 @@ function openAppt(a){
  draw(true);
 }
 
-function openSvc(s){
- const isNew=!s;s=s?{...s}:{id:uid(),name:'',dur:30,price:0,color:PAL[list('services').length%PAL.length],cat:'',order:list('services').length};
+function openSvc(s,u0){
+ const isNew=!s;s=s?{...s}:{id:uid(),name:'',dur:30,price:0,color:PAL[list('services').length%PAL.length],cat:'',order:list('services').length};let uni=isNew?(u0&&UNI[u0]?u0:(V.svcU||'soins')):uniOf(s);
  const cats=[...new Set(list('services').map(x=>x.cat).filter(Boolean))];
  openD(`${hdr(isNew?'Nouvelle prestation':'Modifier la prestation')}
  <label>Nom<input type="text" id="sN" value="${esc(s.name)}" placeholder="ex. Soin visage éclat" ${isNew?'autofocus':''}></label>
  <div class="f2"><label>Durée (min)<input type="number" id="sD" min="5" step="5" value="${s.dur}"></label><label>Prix (€)<input type="number" id="sP" min="0" step="0.5" value="${s.price}"></label></div>
  <label>Explication (ce que c'est, déroulé, conseils)<textarea id="sX" placeholder="ex. Nettoyage, gommage, masque et massage du visage…">${esc(s.desc||'')}</textarea></label>
- <label>Catégorie (facultatif)<input type="text" id="sC" list="catL" value="${esc(s.cat||'')}" placeholder="ex. Épilations, Soins, Ongles"></label><datalist id="catL">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist>
+ <div><label>Rangée dans</label><div class="uch" id="sU">${UNIS.map(([k,l,,ic])=>`<button type="button" data-u="${k}" aria-pressed="${uni===k}">${ic}${l}</button>`).join('')}</div></div>
+ <label>Sous-catégorie (facultatif)<input type="text" id="sC" list="catL" value="${esc(s.cat||'')}" placeholder="ex. Semi-permanent, Visage, Jambes"></label><datalist id="catL">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist>
  <div><label>Couleur dans l'agenda</label><div class="sw" id="sW" style="margin-top:6px">${PAL.map(c=>`<button type="button" data-c="${c}" style="--c:${c}" aria-pressed="${s.color===c}" aria-label="Couleur"></button>`).join('')}</div></div>
  <div class="acts">${isNew?'':'<button class="btn danger sp" id="sDel">Supprimer</button>'}<button class="btn ghost" data-close>Annuler</button><button class="btn pri" id="sOk">Enregistrer</button></div>`);
  const $=id=>document.getElementById(id);
+ $('sU').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b)return;uni=b.dataset.u;$('sU').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
  $('sW').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;s.color=b.dataset.c;$('sW').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
- $('sOk').addEventListener('click',()=>{const n=$('sN').value.trim();if(!n){$('sN').focus();return}put('services',{...s,name:n,dur:Math.max(5,+$('sD').value||30),price:+$('sP').value||0,cat:$('sC').value.trim(),desc:$('sX').value.trim()});closeD();toast('Prestation enregistrée')});
+ $('sOk').addEventListener('click',()=>{const n=$('sN').value.trim();if(!n){$('sN').focus();return}put('services',{...s,name:n,dur:Math.max(5,+$('sD').value||30),price:+$('sP').value||0,uni,cat:$('sC').value.trim(),desc:$('sX').value.trim()});closeD();toast('Prestation enregistrée')});
  if(!isNew)twoStep($('sDel'),()=>{del('services',s.id);closeD()});
 }
 
@@ -789,7 +838,7 @@ function openCli(c){
 const main=document.getElementById('main');
 main.addEventListener('click',e=>{
  const b=e.target.closest('[data-act]');
- if(!b){const col=e.target.closest('.col');if(col&&V.tab==='agenda'){const r=col.getBoundingClientRect(),sl=S.settings.slot;let m=V.zoom?curVs+(e.clientY-r.top)/PPM():curVs+(e.clientY-r.top)/r.height*(curVe-curVs);m=Math.floor(m/sl)*sl;openAppt({date:col.dataset.date,t:m})}return}
+ if(!b){const col=e.target.closest('.col');if(col&&V.tab==='agenda'){const r=col.getBoundingClientRect(),sl=S.settings.slot;let m=V.zoom?curVs+(e.clientY-r.top)/PPM():curVs+(e.clientY-r.top)/r.height*(curVe-curVs);const raw=m,dt=col.dataset.date,okA=list('appts').filter(x=>x.date===dt&&x.status==='ok');m=Math.floor(m/sl)*sl;const pe=okA.filter(x=>x.t+x.dur<=raw).reduce((z,x)=>Math.max(z,x.t+x.dur),-1);if(pe>=0&&raw-pe<120&&!okA.some(x=>x.t<=raw&&raw<x.t+x.dur))m=pe;openAppt({date:dt,t:m})}return}
  const a=b.dataset.act,v=b.dataset.v,st=S.settings;
  if(a==='tab'){go(v)}
  else if(a==='zoom'){V.zoom=!V.zoom;calScroll=null;render()}
@@ -806,7 +855,9 @@ main.addEventListener('click',e=>{
  else if(a==='copyGap'){const[d,t,e2]=v.split('|');const msg=gapMsg(d,t,e2);navigator.clipboard.writeText(msg).then(()=>toast('Message copié, colle-le dans un SMS'),()=>openD(hdr('Message à envoyer')+'<textarea style="min-height:120px">'+esc(msg)+'</textarea>'))}
  else if(a==='gap'){const[d,t]=v.split('|');openAppt({date:d,t:+t})}
  else if(a==='ev'){const x=S.appts[v];if(x)openAppt(x)}
- else if(a==='svcNew')openSvc(null);
+ else if(a==='svcNew')openSvc(null,v);
+ else if(a==='svcU'){V.svcU=v;render();scrollTo(0,0)}
+ else if(a==='svcBack'){V.svcU=null;render();scrollTo(0,0)}
  else if(a==='svcEdit')viewSvc(S.services[v]);
  else if(a==='svcSugg'){SUGG.forEach(([n,d,p],i)=>put('services',{id:uid(),name:n,dur:d,price:p,color:PAL[i%PAL.length],cat:n.startsWith('Épilation')?'Épilations':/Manucure|vernis|pieds/.test(n)?'Mains & pieds':'Soins',order:i}));toast('Liste ajoutée, ajuste les prix')}
  else if(a==='cliNew')openCli(null);
@@ -833,7 +884,7 @@ main.addEventListener('submit',e=>{if(e.target.id!=='setF')return;e.preventDefau
 main.addEventListener('click',e=>{const b=e.target.closest('[data-bg]');if(!b)return;const f=document.getElementById('setF');f.elements.bg.value=b.dataset.bg;f.querySelectorAll('[data-bg]').forEach(x=>x.setAttribute('aria-pressed',x===b));setBg(b.dataset.bg)});
 main.addEventListener('input',e=>{if(e.target.name==='bg')setBg(e.target.value);if(e.target.name==='accent')document.documentElement.style.setProperty('--acc',e.target.value)});
 main.addEventListener('click',e=>{const b=e.target.closest('[data-acc]');if(!b)return;const f=document.getElementById('setF');f.elements.accent.value=b.dataset.acc;f.querySelectorAll('[data-acc]').forEach(x=>x.setAttribute('aria-pressed',x===b));document.documentElement.style.setProperty('--acc',b.dataset.acc)});
-document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)go(b.dataset.tab)});
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){if(b.dataset.tab==='prestations')V.svcU=null;go(b.dataset.tab)}});
 const TABS=['agenda','prestations','clientes','revenus','stats','urssaf','reglages'];
 function go(t){V.tab=t;calScroll=null;if(location.hash!=='#'+t)location.hash=t;render();scrollTo(0,0)}
 addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(TABS.includes(t)&&t!==V.tab){V.tab=t;render()}});
